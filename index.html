@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-width="nuke"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Torsion Effect — Industrial Electro</title>
 <meta name="description" content="Torsion Effect. Industrial electro. Resofactor, Translator and Proteus 5.">
+<script>(function(){try{var q=null;try{q=new URLSearchParams(window.location.search).get('width');}catch(e){}if(q==='full'||q==='nuke'){document.documentElement.setAttribute('data-width',q);return;}var w=localStorage.getItem('ctp-width');if(w==='full'||w==='nuke'){document.documentElement.setAttribute('data-width',w);}}catch(e){}})();</script>
 <script>(function(){try{var VALID=["ctp-phase-i", "club-ctp-light", "club-ctp-medium", "club-ctp-medium-dark", "club-ctp-dark", "calamares", "eos", "eos-light", "eos-medium", "eos-medium-dark", "eos-dark", "space-cadet-light", "space-cadet-medium", "space-cadet-medium-dark", "space-cadet-dark", "founder", "founder-light", "founder-medium", "founder-medium-dark", "founder-dark", "midnight-blue", "midnight", "ctpeteams", "ctpeteams-ii", "ctpenn", "ctpenn-ii", "tecknotronic-psy", "tecknotronic-matrix", "ctpix", "cdomain-light", "cdomain-medium", "cdomain-medium-dark", "cdomain-dark", "cdomain-singularity", "cdomain-singularity-light", "cdomain-singularity-medium", "cdomain-singularity-medium-dark", "cdomain-singularity-dark", "frey-light", "frey-medium", "frey-medium-dark", "frey-dark", "light", "medium", "dark", "nuke-dark", "matrix", "amber", "catppuccin", "cerulean", "synthwave", "dracula", "nord", "cyberpunk", "tokyonight", "solarized", "void-signal", "plasma-field", "cathode-green", "deep-current", "convergence", "convergence-light", "convergence-medium", "convergence-medium-dark", "convergence-dark", "corporate", "l-files-dark", "l-files-white", "l-files-ctp-light", "l-files-ctp-medium", "l-files-ctp-medium-dark", "l-files-ctp-dark"];var t=localStorage.getItem('torsion-effect-theme');document.documentElement.setAttribute('data-theme',(t&&VALID.indexOf(t)>-1)?t:'cdomain-dark');}catch(e){document.documentElement.setAttribute('data-theme','cdomain-dark');}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -874,9 +875,17 @@ nav{gap:6px 12px}
 nav a{margin:0;font-size:11px;letter-spacing:.08em}
 .theme-picker{flex-basis:100%;text-align:center;margin:4px auto 0}
 }
+
+/* Width control 2026-12-28: same WIDTH Nuke/Full control as the other sites */
+:root{--page-max:1240px}
+html[data-width="nuke"]{--page-max:1240px}
+html[data-width="full"]{--page-max:100%}
+.wrap{max-width:var(--page-max)}
+.width-btn{background:rgba(255,255,255,.14);color:#ffffff;border:1px solid rgba(255,255,255,.30);font:700 11px Orbitron,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;min-height:32px;cursor:pointer;white-space:nowrap}
+.width-btn:hover{background:rgba(255,255,255,.24)}
 </style></head><body>
 <header class="mast"><div class="t">TORSION EFFECT</div><div class="s">INDUSTRIAL ELECTRO</div></header>
-<nav><a href="#music">MUSIC</a><a href="#members">MEMBERS</a><a href="#influences">INFLUENCES</a><a href="#about">ABOUT</a><a href="https://soundcloud.com/torsioneffect">SOUNDCLOUD</a><span class="theme-picker"><label for="themeSelect">Theme</label> <select id="themeSelect" aria-label="Site theme">
+<nav><a href="#music">MUSIC</a><a href="#members">MEMBERS</a><a href="#influences">INFLUENCES</a><a href="#about">ABOUT</a><a href="https://soundcloud.com/torsioneffect">SOUNDCLOUD</a><button type="button" class="width-btn" id="widthToggle" aria-pressed="false" title="Toggle page width: classic Nuke or full spread">WIDTH: Nuke</button><span class="theme-picker"><label for="themeSelect">Theme</label> <select id="themeSelect" aria-label="Site theme">
 <option value="ctp-phase-i">CTP Phase I</option>
 <option value="club-ctp-light">Club CTP Light</option>
 <option value="club-ctp-medium">Club CTP Medium</option>
@@ -1019,6 +1028,10 @@ var current=document.documentElement.getAttribute('data-theme');
 if(current&&VALID_THEMES.indexOf(current)>-1)select.value=current;
 select.addEventListener('change',applyTheme);
 select.addEventListener('input',applyTheme);
+var widthBtn=document.getElementById('widthToggle');
+function syncWidthBtn(){var w=document.documentElement.getAttribute('data-width')||'nuke';var isFull=w==='full';widthBtn.textContent=isFull?'WIDTH: Full':'WIDTH: Nuke';widthBtn.setAttribute('aria-pressed',isFull?'true':'false');}
+syncWidthBtn();
+widthBtn.addEventListener('click',function(){var current=document.documentElement.getAttribute('data-width')||'nuke';var next=current==='full'?'nuke':'full';document.documentElement.setAttribute('data-width',next);try{localStorage.setItem('ctp-width',next);}catch(e){}syncWidthBtn();});
 })();
 </script>
 </body></html>
