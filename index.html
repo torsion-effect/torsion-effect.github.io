@@ -831,9 +831,21 @@ footer{background:var(--outer);border-top:3px solid var(--line);text-align:cente
     --mark-bg:#000010; --mark-text:#F0F0F0; --hover-border:#289EDB;
   }
 /*CTP-THEMES-END*/
+
+.hero-rotator{position:relative;overflow:hidden;background:#000}.hero-slide{display:none}.hero-slide.is-active{display:block}.hero-slide img{width:100%;display:block}
+.hero-dots{position:absolute;right:12px;bottom:10px;display:flex;gap:7px;z-index:3}.hero-dots button{width:12px;height:12px;border-radius:50%;border:1px solid #fff;background:transparent;cursor:pointer;padding:0}.hero-dots button.is-active{background:#fff}
+.influences{display:flex;flex-wrap:wrap;gap:8px}.influences li{border:1px solid var(--border-soft);background:var(--blue-wash);color:var(--text);padding:7px 11px!important}
+.findsp-sc-player{position:relative;overflow:hidden;line-height:0;max-width:100%;box-sizing:border-box;isolation:isolate;color-scheme:dark;background:color-mix(in srgb,var(--line) 34%,#000000);border:1px solid color-mix(in srgb,var(--line) 58%,#000000)}
+html[data-theme="midnight"] .findsp-sc-player,html[data-theme="ctpeteams"] .findsp-sc-player,html[data-theme="ctpenn"] .findsp-sc-player,html[data-theme="l-files-dark"] .findsp-sc-player{background:#222222;border-color:#333333}
+.findsp-sc-player iframe{display:block;width:100%;height:450px;border:0;background:#000000;filter:invert(1) hue-rotate(180deg) contrast(1.06);mix-blend-mode:screen}
+.findsp-sc-player .findsp-sc-mask{position:absolute;display:block;pointer-events:none;z-index:2;backdrop-filter:invert(1) hue-rotate(180deg);-webkit-backdrop-filter:invert(1) hue-rotate(180deg)}
+.findsp-sc-player .findsp-sc-art{left:12px;top:12px;width:144px;height:144px}
+.findsp-sc-player .findsp-sc-list{left:12px;top:168px;width:20px;height:calc(100% - 218px);backdrop-filter:invert(1) hue-rotate(180deg) brightness(.16);-webkit-backdrop-filter:invert(1) hue-rotate(180deg) brightness(.16)}
+.findsp-sc-player .findsp-sc-foot{left:12px;bottom:15px;width:32px;height:32px}
+@media(max-width:640px){.findsp-sc-player iframe{height:380px}}
 </style></head><body>
 <header class="mast"><div class="t">TORSION EFFECT</div><div class="s">INDUSTRIAL ELECTRO</div></header>
-<nav><a href="#music">MUSIC</a><a href="#members">MEMBERS</a><a href="#about">ABOUT</a><a href="https://soundcloud.com/torsioneffect">SOUNDCLOUD</a><span class="theme-picker"><label for="themeSelect">Theme</label> <select id="themeSelect" aria-label="Site theme">
+<nav><a href="#music">MUSIC</a><a href="#members">MEMBERS</a><a href="#influences">INFLUENCES</a><a href="#about">ABOUT</a><a href="https://soundcloud.com/torsioneffect">SOUNDCLOUD</a><span class="theme-picker"><label for="themeSelect">Theme</label> <select id="themeSelect" aria-label="Site theme">
 <option value="ctp-phase-i">CTP Phase I</option>
 <option value="club-ctp-light">Club CTP Light</option>
 <option value="club-ctp-medium">Club CTP Medium</option>
@@ -910,18 +922,33 @@ footer{background:var(--outer);border-top:3px solid var(--line);text-align:cente
 <div class="wrap">
 <aside>
 <div class="mod"><h3>MAIN MENU</h3><div class="b"><ul>
-<li><a href="#music">Music</a></li><li><a href="#members">Members</a></li><li><a href="#about">About</a></li>
+<li><a href="#music">Music</a></li><li><a href="#members">Members</a></li><li><a href="#influences">Influences</a></li><li><a href="#about">About</a></li>
 <li><a href="https://soundcloud.com/torsioneffect">SoundCloud</a></li><li><a href="https://ctpverse.github.io/">CTPVerse</a></li>
 <li><a href="https://fin-dsp.github.io/">FIN-DSP</a></li></ul></div></div>
 <div class="mod"><h3>THE SOUND</h3><div class="b">Industrial electro. EBM pressure. Synthesis as research. The field twists. The track follows.</div></div>
 </aside>
 <main>
-<div class="mod hero"><img src="assets/hero-torsion-effect.jpg" alt="Torsion Effect — Industrial Electro. Resofactor, Translator, Proteus 5."></div>
+<div class="mod hero hero-rotator" id="heroRotator">
+<div class="hero-slide is-active"><a href="#music"><img src="assets/hero-torsion-effect.jpg" alt="Torsion Effect — Industrial Electro. Resofactor, Translator, Proteus 5."></a></div>
+<div class="hero-slide"><a href="#about"><img src="assets/hero-nature-of-the-work.jpg" alt="Torsion Effect — The Nature of the Work. Synthesis as research." loading="lazy"></a></div>
+<div class="hero-slide"><a href="#music"><img src="assets/hero-sound.jpg" alt="Torsion Effect — Sound as Signal." loading="lazy"></a></div>
+<div class="hero-slide"><a href="https://fin-dsp.github.io/"><img src="assets/hero-findsp.jpg" alt="FIN-DSP — Instruments, research, community." loading="lazy"></a></div>
+<div class="hero-dots" aria-label="Hero banners"></div>
+</div>
+<div class="mod" id="welcome"><h2>WELCOME — LISTEN</h2><div class="b">
+<p>Welcome to Torsion Effect. Industrial electro, direct from the source.</p>
+<div class="findsp-sc-player"><iframe title="Torsion Effect on SoundCloud" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/torsioneffect&color=%237c4dff&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"></iframe><span class="findsp-sc-mask findsp-sc-art"></span><span class="findsp-sc-mask findsp-sc-list"></span><span class="findsp-sc-mask findsp-sc-foot"></span></div>
+<p><a href="https://soundcloud.com/torsioneffect">Torsion Effect on SoundCloud</a></p>
+</div></div>
 <div class="mod" id="about"><h2>TORSION EFFECT</h2><div class="b">
 <p>Torsion Effect is an industrial-electro project founded by Resofactor.</p>
 <p>The name comes from the sciences — fluid flow, stellar cores, torsion fields, and the fringe research that sits behind the work. Sound design and synthesis are the study. The track is the result.</p>
 <p>First and foremost, the influence is Clock DVA. Kinetic engineering. Machine rhythm. Voice as signal.</p>
 <p>A new collaboration is forming now. Resofactor, Translator and Proteus 5.</p>
+</div></div>
+<div class="mod" id="influences"><h2>INFLUENCES</h2><div class="b">
+<p>First and foremost, Clock DVA. The rest in no particular order.</p>
+<ul class="influences"><li>Clock DVA</li><li>Evil's Toy</li><li>Xorcist</li><li>Front Line Assembly</li><li>Holon</li><li>Monolake</li><li>demoscene / tracker music</li><li>live coding</li><li>generative music</li><li>Berlin School</li><li>deep ambient</li><li>dark ambient</li><li>psytrance</li><li>goa</li><li>IDM</li><li>Gridlock</li><li>Skinny Puppy</li><li>Front 242</li></ul>
 </div></div>
 <div class="mod" id="members"><h2>MEMBERS</h2><div class="b"><div class="members">
 <div class="card"><img src="assets/torsion-effect-logo-orbitron.jpg" alt="Torsion Effect toroidal logo"><div class="n">RESOFACTOR</div><div class="r">FOUNDER</div><p>Composer. Sound designer. Synthesis researcher. The hand on the machine.</p></div>
@@ -942,6 +969,13 @@ footer{background:var(--outer);border-top:3px solid var(--line);text-align:cente
 </aside>
 </div>
 <footer><span class="orb">TORSION EFFECT</span> · Industrial Electro · Resofactor · Translator · Proteus 5<br>Part of the <a href="https://ctpverse.github.io/">CTPVerse</a></footer>
+<script>
+(function(){var r=document.getElementById('heroRotator');if(!r)return;var s=r.querySelectorAll('.hero-slide'),d=r.querySelector('.hero-dots'),i=0,t;
+s.forEach(function(_,n){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Hero banner '+(n+1));if(n===0)b.className='is-active';b.onclick=function(){show(n);restart();};d.appendChild(b);});
+function show(n){s[i].classList.remove('is-active');d.children[i].classList.remove('is-active');i=n;s[i].classList.add('is-active');d.children[i].classList.add('is-active');}
+function restart(){clearInterval(t);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){show((i+1)%s.length);},5000);}
+restart();})();
+</script>
 <script>
 (function(){
 var VALID_THEMES=["ctp-phase-i", "club-ctp-light", "club-ctp-medium", "club-ctp-medium-dark", "club-ctp-dark", "calamares", "eos", "eos-light", "eos-medium", "eos-medium-dark", "eos-dark", "space-cadet-light", "space-cadet-medium", "space-cadet-medium-dark", "space-cadet-dark", "founder", "founder-light", "founder-medium", "founder-medium-dark", "founder-dark", "midnight-blue", "midnight", "ctpeteams", "ctpeteams-ii", "ctpenn", "ctpenn-ii", "tecknotronic-psy", "tecknotronic-matrix", "ctpix", "cdomain-light", "cdomain-medium", "cdomain-medium-dark", "cdomain-dark", "cdomain-singularity", "cdomain-singularity-light", "cdomain-singularity-medium", "cdomain-singularity-medium-dark", "cdomain-singularity-dark", "frey-light", "frey-medium", "frey-medium-dark", "frey-dark", "light", "medium", "dark", "nuke-dark", "matrix", "amber", "catppuccin", "cerulean", "synthwave", "dracula", "nord", "cyberpunk", "tokyonight", "solarized", "void-signal", "plasma-field", "cathode-green", "deep-current", "convergence", "convergence-light", "convergence-medium", "convergence-medium-dark", "convergence-dark", "corporate", "l-files-dark", "l-files-white", "l-files-ctp-light", "l-files-ctp-medium", "l-files-ctp-medium-dark", "l-files-ctp-dark"];
